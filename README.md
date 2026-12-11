@@ -22,7 +22,7 @@ Salem numbers as roots of `z^m P(z) ± P*(z)`; D. W. Boyd proved in 1977 that ev
   `(z^7 - z^5 - z^4 - z^3 - z^2 - z - 1, m = 4)` and `(z^8 - z^6 - 2z^5 - 2z^4 - 2z^3 - 2z^2 - 2z - 1, m = 3)`,
   with the sign `-`.
 * **Theorem 2.** The pairs `(P, m)`, `m >= 3`, with a root in `(1, 1.3]` are exactly 39 pairs; they give 14 Salem
-  numbers (Table 1 of the paper, [`logs/table_m_ge_3.json`](logs/table_m_ge_3.json)). For `m = 3` this completes
+  numbers (Table 2 of the paper, [`logs/table_m_ge_3.json`](logs/table_m_ge_3.json)). For `m = 3` this completes
   the computation of D. W. Boyd, *Pisot and Salem numbers in intervals of the real line*, Math. Comp. 32 (1978),
   1244-1260, who treated `[1.1, 1.3]` and wrote: "For m = 3, we could not deal with the entire interval (1,1.3]".
 * **Theorem 3.** For `m = 2` there is no root in `[1.015, 1.125)`; Boyd's list for `[1.125, 1.3]` (576
