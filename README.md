@@ -4,6 +4,10 @@ Timothy Alec Salem, 11 December 2026. Preprint, not refereed. Prepared with the 
 (Claude, Anthropic), as stated in the acknowledgement of the paper.
 
 Paper: [`salem_exponent_three.pdf`](salem_exponent_three.pdf) (10 pages).
+Archived on Zenodo: [doi:10.5281/zenodo.25092718](https://doi.org/10.5281/zenodo.25092718).
+
+To cite: T. A. Salem, *Salem's construction with exponent at least three does not go below Lehmer's number*,
+preprint, Zenodo (2026), doi:10.5281/zenodo.25092718.
 
 ## Statement
 
