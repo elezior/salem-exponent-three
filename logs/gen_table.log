@@ -1,0 +1,13 @@
+﻿m= 3: 89 terminals, 5 with non-integral polynomial, 84 Pisot polynomials, with cyclotomic cofactor: 0
+m= 4: 15 terminals, 0 with non-integral polynomial, 15 Pisot polynomials, with cyclotomic cofactor: 0
+m= 5: 6 terminals, 0 with non-integral polynomial, 6 Pisot polynomials, with cyclotomic cofactor: 0
+m= 6: 4 terminals, 0 with non-integral polynomial, 4 Pisot polynomials, with cyclotomic cofactor: 0
+m= 7: 2 terminals, 0 with non-integral polynomial, 2 Pisot polynomials, with cyclotomic cofactor: 0
+m= 8: 2 terminals, 0 with non-integral polynomial, 2 Pisot polynomials, with cyclotomic cofactor: 0
+m= 9: 1 terminals, 0 with non-integral polynomial, 1 Pisot polynomials, with cyclotomic cofactor: 0
+m=10: 1 terminals, 0 with non-integral polynomial, 1 Pisot polynomials, with cyclotomic cofactor: 0
+m=11: 1 terminals, 0 with non-integral polynomial, 1 Pisot polynomials, with cyclotomic cofactor: 0
+m=12: 1 terminals, 0 with non-integral polynomial, 1 Pisot polynomials, with cyclotomic cofactor: 0
+(1) terminal polynomials with a cyclotomic cofactor: 0 of 117
+(2) 13 <= m <= 60: tree = {(1), (1,1)}, no terminal: True
+(3) table written: 14 Salem numbers, 39 pairs -> ../exp3_table.tex

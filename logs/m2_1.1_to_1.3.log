@@ -1,0 +1,44 @@
+﻿m=2 [6/5, 13/10]: 41175 nodes, height 56, 1799 terminals; Pisot polynomials: 890 (theta_m = 1: 326); P with theta_m in the interval: 544; distinct Salem numbers: 39; max deg P 46; 24s
+      1.200026523987  deg 14  from 20 P
+      1.202616743688  deg 14  from 11 P
+      1.216391661138  deg 10  from 48 P
+      1.219720859040  deg 18  from 14 P
+      1.230391434407  deg 10  from 31 P
+      1.232613548593  deg 20  from 6 P
+      1.235664580389  deg 22  from 8 P
+      1.236317931803  deg 16  from 17 P
+      1.237504821217  deg 26  from 1 P
+      1.240726423652  deg 12  from 33 P
+      1.252775937410  deg 18  from 6 P
+      1.253330650201  deg 20  from 4 P
+      1.255093516763  deg 14  from 15 P
+      1.256221154391  deg 18  from 11 P
+      1.260103540354  deg 24  from 4 P
+      1.260284236896  deg 22  from 4 P
+      1.261230961137  deg 10  from 52 P
+      1.263038139930  deg 26  from 2 P
+      1.267296442523  deg 14  from 31 P
+      1.276779674019  deg 22  from 4 P
+      1.280638156267  deg 8  from 67 P
+      1.282495560639  deg 20  from 9 P
+      1.284616550925  deg 18  from 8 P
+      1.284746821544  deg 26  from 3 P
+      1.285099363651  deg 30  from 3 P
+      1.285121520153  deg 30  from 1 P
+      1.285185670752  deg 30  from 1 P
+      1.285196726769  deg 26  from 2 P
+      1.285235436228  deg 30  from 1 P
+      1.285409064765  deg 34  from 1 P
+      1.286395966836  deg 18  from 18 P
+      1.286730182048  deg 26  from 3 P
+      1.291741425714  deg 24  from 5 P
+      1.292039106017  deg 20  from 9 P
+      1.293485953125  deg 10  from 68 P
+      1.295675371944  deg 18  from 14 P
+      1.296421365194  deg 22  from 5 P
+      1.296821373714  deg 28  from 2 P
+      1.299744869472  deg 26  from 2 P
+m=2 [9/8, 6/5]: 14377 nodes, height 37, 1074 terminals; Pisot polynomials: 760 (theta_m = 1: 728); P with theta_m in the interval: 32; distinct Salem numbers: 2; max deg P 33; 7s
+      1.176280818259  deg 10  from 19 P
+      1.188368147508  deg 18  from 13 P
+m=2 [11/10, 9/8]: 11462 nodes, height 33, 1266 terminals; Pisot polynomials: 1056 (theta_m = 1: 1056); P with theta_m in the interval: 0; distinct Salem numbers: 0; max deg P 0; 7s

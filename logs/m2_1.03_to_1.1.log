@@ -1,0 +1,5 @@
+﻿m=2 [27/25, 11/10]: 16985 nodes, height 39, 1850 terminals; Pisot polynomials: 1536 (theta_m = 1: 1536); P with theta_m in the interval: 0; distinct Salem numbers: 0; max deg P 0; 11s
+m=2 [53/50, 27/25]: 33048 nodes, height 51, 3069 terminals; Pisot polynomials: 2516 (theta_m = 1: 2516); P with theta_m in the interval: 0; distinct Salem numbers: 0; max deg P 0; 31s
+m=2 [21/20, 53/50]: 51279 nodes, height 59, 4261 terminals; Pisot polynomials: 3443 (theta_m = 1: 3443); P with theta_m in the interval: 0; distinct Salem numbers: 0; max deg P 0; 66s
+m=2 [26/25, 21/20]: 92901 nodes, height 73, 6416 terminals; Pisot polynomials: 5101 (theta_m = 1: 5101); P with theta_m in the interval: 0; distinct Salem numbers: 0; max deg P 0; 146s
+m=2 [103/100, 26/25]: 205896 nodes, height 98, 10907 terminals; Pisot polynomials: 8499 (theta_m = 1: 8499); P with theta_m in the interval: 0; distinct Salem numbers: 0; max deg P 0; 507s

@@ -1,0 +1,45 @@
+﻿(a) engine A: 145 nodes, 89 terminals, 137 width checks, open = the Fibonacci prefix of length 24 only, 0.2s
+    by depth: [2, 2, 5, 6, 11, 12, 13, 10, 8, 8, 9, 7, 7, 6, 8, 7, 4, 2, 4, 2, 4, 2, 4, 1, 1]
+    Pisot polynomials at terminals: 84; theta_3 = 1: 62; 1 < theta_3 <= 13/10: 22; > 13/10: 0
+(b) engine B: 145 nodes, 89 terminals, 0.2s;  node counts by depth equal: True;  classifications equal: True
+(c) Fibonacci path: n, a_n = u_n - w_n, b_n = w*_n - u_n, width
+    n=12  a=8/7  b=6/5  width=82/35 = 2.34286 
+    n=13  a=1  b=55/41  width=96/41 = 2.34146 
+    n=14  a=9/8  b=7/6  width=55/24 = 2.29167 
+    n=15  a=1  b=71/55  width=126/55 = 2.29091 
+    n=16  a=10/9  b=8/7  width=142/63 = 2.25397 
+    n=17  a=1  b=89/71  width=160/71 = 2.25352 
+    n=18  a=11/10  b=9/8  width=89/40 = 2.22500 < 9/4
+    n=19  a=1  b=109/89  width=198/89 = 2.22472 < 9/4
+    n=20  a=12/11  b=10/9  width=218/99 = 2.20202 < 9/4
+    n=21  a=1  b=131/109  width=240/109 = 2.20183 < 9/4
+    n=22  a=13/12  b=11/10  width=131/60 = 2.18333 < 9/4
+    n=23  a=1  b=155/131  width=286/131 = 2.18321 < 9/4
+    n=24  a=14/13  b=12/11  width=310/143 = 2.16783 < 9/4
+    first n with width < 9/4: N = 18
+(d) families z^n (z^2 - z - 1) +- 1, 2 <= n <= 300: expansion = Fibonacci up to index n-1 and u_n -+ 1 at n; one non-cyclotomic factor; theta_3 = 1; identity: failures = 0
+(f) m= 4: finite tree, 21 nodes, height 11 (both engines agree); P with 1 < theta_m <= 13/10: 6; values: 1.176280, 1.230391, 1.261230, 1.280638, 1.293485
+(f) m= 5: finite tree, 9 nodes, height 6 (both engines agree); P with 1 < theta_m <= 13/10: 2; values: 1.280638, 1.293485
+(f) m= 6: finite tree, 6 nodes, height 5 (both engines agree); P with 1 < theta_m <= 13/10: 2; values: 1.261230, 1.280638
+(f) m= 7: finite tree, 4 nodes, height 4 (both engines agree); P with 1 < theta_m <= 13/10: 1; values: 1.216391
+(f) m= 8: finite tree, 4 nodes, height 4 (both engines agree); P with 1 < theta_m <= 13/10: 2; values: 1.176280, 1.280638
+(f) m= 9: finite tree, 3 nodes, height 3 (both engines agree); P with 1 < theta_m <= 13/10: 1; values: 1.230391
+(f) m=10: finite tree, 3 nodes, height 3 (both engines agree); P with 1 < theta_m <= 13/10: 1; values: 1.261230
+(f) m=11: finite tree, 3 nodes, height 3 (both engines agree); P with 1 < theta_m <= 13/10: 1; values: 1.280638
+(f) m=12: finite tree, 3 nodes, height 3 (both engines agree); P with 1 < theta_m <= 13/10: 1; values: 1.293485
+(f) m=13: finite tree, 2 nodes, height 2 (both engines agree); P with 1 < theta_m <= 13/10: 0; values: 
+(f) m=14: finite tree, 2 nodes, height 2 (both engines agree); P with 1 < theta_m <= 13/10: 0; values: 
+(e) lists: 6182 Pisot polynomials below 1.999 (tree to depth 60), 709 in [2, 3.2] (brute force)
+    m= 3: lists give 22 polynomials with 1 < theta_m <= 13/10; tree gives 22; lists subset of tree: True; tree subset of lists: True
+    m= 4: lists give 6 polynomials with 1 < theta_m <= 13/10; tree gives 6; lists subset of tree: True; tree subset of lists: True
+    m= 5: lists give 2 polynomials with 1 < theta_m <= 13/10; tree gives 2; lists subset of tree: True; tree subset of lists: True
+    m= 6: lists give 2 polynomials with 1 < theta_m <= 13/10; tree gives 2; lists subset of tree: True; tree subset of lists: True
+    m= 7: lists give 1 polynomials with 1 < theta_m <= 13/10; tree gives 1; lists subset of tree: True; tree subset of lists: True
+    m= 8: lists give 2 polynomials with 1 < theta_m <= 13/10; tree gives 2; lists subset of tree: True; tree subset of lists: True
+    m= 9: lists give 1 polynomials with 1 < theta_m <= 13/10; tree gives 1; lists subset of tree: True; tree subset of lists: True
+    m=10: lists give 1 polynomials with 1 < theta_m <= 13/10; tree gives 1; lists subset of tree: True; tree subset of lists: True
+    m=11: lists give 1 polynomials with 1 < theta_m <= 13/10; tree gives 1; lists subset of tree: True; tree subset of lists: True
+    m=12: lists give 1 polynomials with 1 < theta_m <= 13/10; tree gives 1; lists subset of tree: True; tree subset of lists: True
+(g) below the Fibonacci node, lengths 24..70: 138 nodes, 92 terminals = the polynomials P_(n,eta), 24 <= n <= 69, both signs, all with theta_3 = 1, nothing else: True
+TABLE: 39 pairs (P, m) with m >= 3 and 1 < theta_m <= 13/10; distinct Salem numbers: 14; smallest: 1.1762808182599175065440703
+ALL CHECKS PASSED

@@ -1,0 +1,10 @@
+﻿degree 1, |coefficients| <= 3: 7 polynomials, 2 candidates, 2 Pisot polynomials (certified); pairs (P, m), 3 <= m <= 12, with 1 < theta_m <= 13/10: 0; table: 0; equal: True; 0s
+degree 2, |coefficients| <= 3: 49 polynomials, 7 candidates, 7 Pisot polynomials (certified); pairs (P, m), 3 <= m <= 12, with 1 < theta_m <= 13/10: 0; table: 0; equal: True; 0s
+degree 3, |coefficients| <= 3: 343 polynomials, 42 candidates, 37 Pisot polynomials (certified); pairs (P, m), 3 <= m <= 12, with 1 < theta_m <= 13/10: 6; table: 6; equal: True; 0s
+degree 4, |coefficients| <= 3: 2401 polynomials, 130 candidates, 103 Pisot polynomials (certified); pairs (P, m), 3 <= m <= 12, with 1 < theta_m <= 13/10: 2; table: 2; equal: True; 0s
+degree 5, |coefficients| <= 3: 16807 polynomials, 494 candidates, 431 Pisot polynomials (certified); pairs (P, m), 3 <= m <= 12, with 1 < theta_m <= 13/10: 2; table: 2; equal: True; 1s
+degree 6, |coefficients| <= 3: 117649 polynomials, 1494 candidates, 1237 Pisot polynomials (certified); pairs (P, m), 3 <= m <= 12, with 1 < theta_m <= 13/10: 1; table: 1; equal: True; 4s
+degree 7, |coefficients| <= 3: 823543 polynomials, 4867 candidates, 4152 Pisot polynomials (certified); pairs (P, m), 3 <= m <= 12, with 1 < theta_m <= 13/10: 4; table: 4; equal: True; 14s
+degree 8, |coefficients| <= 3: 5764801 polynomials, 13477 candidates, 11157 Pisot polynomials (certified); pairs (P, m), 3 <= m <= 12, with 1 < theta_m <= 13/10: 5; table: 5; equal: True; 56s
+degree 9, |coefficients| <= 2: 1953125 polynomials, 2519 candidates, 1822 Pisot polynomials (certified); pairs (P, m), 3 <= m <= 12, with 1 < theta_m <= 13/10: 4; table: 4; equal: True; 12s
+BRUTE-FORCE CHECK PASSED

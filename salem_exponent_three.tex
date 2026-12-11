@@ -1,0 +1,496 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{longtable}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\lam}{\lambda_L}
+\newcommand{\alphazero}{407/400}
+\newcommand{\alphazerodec}{1.0175}
+
+\title[Salem's construction with exponent at least three]{Salem's construction with exponent at least three\\
+does not go below Lehmer's number}
+\author{Timothy Alec Salem}
+\address{Independent researcher}
+\date{11 December 2026}
+\subjclass[2020]{11R06, 11C08, 11Y40}
+\keywords{Salem numbers, Pisot numbers, Salem's construction, Lehmer's problem, Mahler measure}
+\dedicatory{To the memory of my great-grandfather Rapha\"el Salem (1898--1963)}
+
+\begin{document}
+
+\begin{abstract}
+Let $P$ be the minimal polynomial of a Pisot number and $P^*(z)=z^{\deg P}P(1/z)$. Salem's construction produces
+Salem numbers as roots of $z^mP(z)\pm P^*(z)$, and Boyd proved that every Salem number is obtained with $m=1$. We
+prove that for every $m\ge 3$ the real roots larger than $1$ of these polynomials are at least Lehmer's number
+$1.17628\ldots$; equivalently, the Mahler measure of $z^mP(z)\pm P^*(z)$ is $1$ or at least Lehmer's number. We
+give the complete list of the roots which are at most $1.3$: there are $39$ pairs $(P,m)$ with $m\ge3$, and they
+produce $14$ Salem numbers. For $m=3$ this completes a computation of Boyd (1978), who had to leave out the
+interval $(1,1.1)$. The proof uses the tree of Dufresnoy, Pisot and Boyd with the upper test only. For $m\ge4$
+this tree is finite. For $m=3$ it has exactly one infinite path, along the expansion of $1/(1-z-z^2)$, and the
+functions which leave this path far out are shown to produce no Salem number. For $m=2$ we extend Boyd's list
+from $[1.125,1.3]$ to $[\alphazerodec,1.3]$: there is nothing new below $1.125$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{Pisot number} is a real algebraic integer $\theta>1$ whose other conjugates lie in the open unit disc; a
+\emph{Salem number} is a real algebraic integer $\sigma>1$ whose other conjugates lie in the closed unit disc, at
+least one of them on the unit circle. We write $S$ and $T$ for the two sets, as Salem did. The smallest Pisot
+number is $\theta_0=1.3247\ldots$, the real root of $z^3-z-1$ (Siegel \cite{Siegel}). The smallest known Salem
+number is \emph{Lehmer's number} $\lam=1.17628081825991\ldots$, the largest real root of
+\[
+L(z)=z^{10}+z^9-z^7-z^6-z^5-z^4-z^3+z+1
+\]
+\cite{Lehmer}. Whether $T$ has a smallest element, and whether it is $\lam$, are open questions. They are tied to
+the second of the four unsolved problems with which Salem ends his book \cite{SalemBook}, on the limit points of
+$T$: he wrote ``We do not know whether numbers of $T$ have limit points other than $S$''
+\cite[p.~31]{SalemBook}, and Boyd \cite[p.~327]{BoydDuke} conjectured that there are none, which implies that $T$
+has a smallest element.
+
+Let $P$ be the minimal polynomial of a Pisot number $\theta$, of degree $k$, and $P^*(z)=z^kP(1/z)$. Salem
+\cite{SalemPower} showed that, when $P\ne P^*$, for every large $m$ the polynomials
+\begin{equation}\label{eq:construction}
+z^mP(z)+P^*(z),\qquad z^mP(z)-P^*(z)
+\end{equation}
+have a Salem number as a root, and that these Salem numbers tend to $\theta$; this is how he proved that every
+Pisot number is a limit of Salem numbers. Boyd \cite{BoydDuke} proved that conversely every Salem number is a root
+of a polynomial \eqref{eq:construction} with $m=1$. So the exponent $m$ measures how
+special a Salem number is. In \cite{BoydIntervals} Boyd gave an algorithm which finds, for a fixed $m\ge2$ and a
+compact interval $[\alpha,\beta]$ with $1<\alpha$ which contains no Pisot number, all Salem numbers of
+$[\alpha,\beta]$ produced with the exponent $m$. He determined those which are at most $1.3$ for $m\ge4$ (from his list of
+small Pisot numbers), those of $[1.1,1.3]$ for $m=3$, and those of $[1.125,1.3]$ for $m=2$, and he wrote: ``For $m=3$, we
+could not deal with the entire interval $(1,1.3]$'' \cite[p.~1255]{BoydIntervals}. The restriction $\alpha>1$ is
+essential in his method.
+
+\begin{theorem}\label{thm:main}
+Let $P$ be the minimal polynomial of a Pisot number, $m\ge3$ an integer and $\delta\in\{1,-1\}$. Every real root
+$\sigma>1$ of $z^mP(z)+\delta P^*(z)$ satisfies $\sigma\ge\lam$. Equality holds exactly for $\delta=-1$ and
+\begin{gather*}
+(P,m)=(z^3-z-1,\,8),\qquad (z^7-z^5-z^4-z^3-z^2-z-1,\,4),\\
+\text{or}\quad (z^8-z^6-2z^5-2z^4-2z^3-2z^2-2z-1,\,3).
+\end{gather*}
+\end{theorem}
+
+The polynomials \eqref{eq:construction} have at most one root outside the closed unit disc, and this root is real
+and positive (Section~\ref{sec:setting}). So Theorem~\ref{thm:main} says that their Mahler measure is $1$ or at
+least $\lam$: Lehmer's question has the expected answer for the polynomials of Salem's construction with exponent
+at least three.
+
+\begin{theorem}\label{thm:list}
+Let $m\ge3$ and put $\varepsilon_P=\operatorname{sgn}P(0)$. The pairs $(P,m)$ for which
+$z^mP+\varepsilon_PP^*$ has a root $\sigma$ with $1<\sigma\le 13/10$ are the $39$ pairs of Table~\ref{tab:list};
+all of them have $\varepsilon_P=-1$, and $\sigma$ takes $14$ values. The number of polynomials $P$ is
+\[
+22,\ 6,\ 2,\ 2,\ 1,\ 2,\ 1,\ 1,\ 1,\ 1\qquad\text{for } m=3,\ 4,\ \ldots,\ 12,
+\]
+and there is none for $m\ge13$. For the other sign, every root $\sigma>1$ of $z^mP-\varepsilon_PP^*$ is larger
+than $\theta$, for every $m\ge1$.
+\end{theorem}
+
+For $m=3$ the count $22$, and the largest degree $16$, are those which Boyd found in $[1.1,1.3]$; the new
+information is that nothing lies in $(1,1.1)$. For $4\le m\le 8$ Boyd gives the counts $6,2,2,1,1$; our count for
+$m=8$ is $2$ because we include $P=z^3-z-1$, which gives $\sigma=\lam$ for $m=8$ and four more Salem numbers for
+$m=9,\dots,12$.
+
+For $m=2$ we cannot remove the lower end of the interval, but we can move it.
+
+\begin{theorem}\label{thm:two}
+No Pisot polynomial $P$ is such that $z^2P+\varepsilon_PP^*$ has a root in the interval $[\alphazero,\,9/8)$.
+Hence the roots in $[\alphazero,13/10]$ of the polynomials $z^2P+\varepsilon_PP^*$ are the $41$ Salem numbers
+which Boyd found in $[9/8,13/10]$; they come from $576$ polynomials $P$.
+\end{theorem}
+
+\begin{corollary}
+If there is a Salem number smaller than Lehmer's number, it is not a root of any polynomial $z^mP\pm P^*$ with
+$P$ a Pisot polynomial and $m\ge3$; and if it is a root of such a polynomial with $m=2$, it is smaller than
+$\alphazerodec$.
+\end{corollary}
+
+\subsection*{Method} Boyd's algorithm follows the Taylor coefficients of the functions $\pm P/P^*$ in a tree
+defined by the inequalities of Dufresnoy and Pisot \cite{DP55}, and prunes it with two tests: one expresses
+$\sigma\le\beta$, the other $\sigma\ge\alpha$. The second test is what makes the tree finite, and it is void at
+$\alpha=1$. We drop it. The tree defined by the first test alone contains the expansions of all Pisot
+polynomials for which $z^mP+\varepsilon_PP^*$ has no root outside the unit circle; there are infinitely many of
+them, and the tree is infinite when they accumulate. For $m\ge4$ they do not: the tree is finite, and small. For
+$m=3$ the computation shows that they accumulate along one path only, the expansion $1,1,2,3,5,8,\ldots$ of
+$1/(1-z-z^2)$, for which the exponent $3$ is exactly critical. Far out on this path the functions which leave it
+are known by a lemma of Boyd, and for them $z^3P+\varepsilon_PP^*$ is a product of cyclotomic polynomials, by an
+explicit identity (Lemma~\ref{lem:identity}). For $m=2$ the same tree has infinitely many infinite paths, which
+accumulate on the expansion of $1/(1-2z)$; this case remains open.
+
+\subsection*{Related work} In \cite{SalemLevel} it was shown, by a non-effective argument, that the Salem numbers
+produced with $m\ge2$ are bounded away from $1$; Theorem~\ref{thm:main} gives the best constant for $m\ge3$. The
+list of the $47$ known Salem numbers below $1.3$ is complete up to degree $44$ \cite{FGR,MRW}; it is organised
+by degree, not by exponent. The $14$ numbers of Theorem~\ref{thm:list} have degree at most $18$ and belong to it. A preprint of Amara \cite{AmaraPreprint} announces that $S\cup T$ is
+closed, with $\lam$ as its smallest element, which would contain Theorem~\ref{thm:main}; two steps of that text
+are described by its author as obtained ``par un proc\'ed\'e heuristique'', and I have not been able to verify
+the argument. Nothing here depends on it.
+
+\section{The functions of Dufresnoy and Pisot, and Salem's construction}\label{sec:setting}
+
+We recall the facts we use, in the notation of \cite[Section~2]{BoydIntervals}. Let $P$ be the minimal polynomial
+of a Pisot number $\theta$, of degree $k$, not of the form $z^2-qz+1$, and put $Q=P^*$,
+$\varepsilon=\operatorname{sgn}P(0)$ and
+\[
+f=\varepsilon P/Q=u_0+u_1z+u_2z^2+\cdots .
+\]
+Then $Q(0)=1$, the $u_n$ are integers, $u_0=|P(0)|\ge1$, $|f|=1$ on the unit circle, and $f$ is holomorphic in
+the closed unit disc except for a simple pole at $1/\theta$. We call $\cC_0$ the set of these functions; it is
+part of the set $\cC$ of \cite{BoydIntervals}.
+
+For a finite sequence $(u_0,\dots,u_{n-1})$ let $D_n=-z^n+d_1z^{n-1}+\dots+d_n$ and $E_n(z)=-z^nD_n(1/z)$ be
+such that
+\begin{equation}\label{eq:Dn}
+D_n(z)/E_n(z)=u_0+\dots+u_{n-1}z^{n-1}+w_nz^n+\cdots ,
+\end{equation}
+and let $D_n^*=z^n+d_1^*z^{n-1}+\dots+d_n^*$ and $E_n^*(z)=z^nD_n^*(1/z)$ be such that
+\begin{equation}\label{eq:Dnstar}
+D_n^*(z)/E_n^*(z)=u_0+\dots+u_{n-1}z^{n-1}+w_n^*z^n+\cdots .
+\end{equation}
+These conditions are linear in the $d_i$, resp.\ the $d_i^*$, and define the rational numbers
+$w_n=w_n(u_0,\dots,u_{n-1})$ and $w_n^*=w_n^*(u_0,\dots,u_{n-1})$.
+
+\begin{itemize}
+\item[(F1)] \cite{DP55}, \cite[(1)]{BoydIntervals}. The coefficients of $f\in\cC$ satisfy
+$u_0\ge1$, $u_1\ge u_0^2-1$, and $w_n\le u_n\le w_n^*$ for $n\ge2$, except that $w_2^*=\infty$ when $u_0=1$.
+\item[(F2)] \cite[p.~1246--1247]{BoydIntervals}. Equality $u_n=w_n$ holds only if $f=D_n/E_n$, and $u_n=w_n^*$
+only if $f=D_n^*/E_n^*$. For each $f\in\cC_0$ there is a first index $n$ at which one of these equalities
+holds, and then $D_n$, resp.\ $D_n^*$, has integer coefficients.
+\item[(F3)] \cite[(4), (5)]{BoydIntervals}. For $n\ge1$, as long as $w_j<u_j$ for $j<n$,
+$D_{n+1}=(1+z)D_n-c_nzD_{n-1}$ with $c_n=(u_n-w_n)/(u_{n-1}-w_{n-1})$, where $D_0=-1$, $D_1=u_0-z$, $w_0=-1$,
+$w_1=u_0^2-1$; and similarly for $D^*_{n+1}$, with $c_n^*=(w_n^*-u_n)/(w_{n-1}^*-u_{n-1})$, when these numbers
+are defined.
+\item[(F4)] \cite{DP55}, \cite[(8)]{BoydIntervals}. If $w_n<u_n<w_n^*$, then
+\[
+w_{n+1}^*-w_{n+1}=\frac{4\,(u_n-w_n)(w_n^*-u_n)}{w_n^*-w_n}.
+\]
+\end{itemize}
+
+\subsection*{Salem's construction} For $f\in\cC_0$ and $m\ge1$,
+\[
+1+z^mf(z)=\frac{Q(z)+\varepsilon z^mP(z)}{Q(z)},
+\]
+and the zeros of $Q+\varepsilon z^mP$ are the inverses of those of $z^mP+\varepsilon P^*$. For $0<t<1$ the
+function $1+tz^mf$ has exactly one zero in the open unit disc, by Rouch\'e's theorem, because $|tz^mf|<1$ on
+the circle and $f$ has one pole. This zero $x(t)$ is real and depends continuously on $t$; as $t\to0$ it tends
+to the pole $1/\theta$ from the right, where $f\to-\infty$ (Lemma~\ref{lem:othersign}). So $x(t)\in(1/\theta,1)$
+for all $t<1$. Letting $t\to1$ we see that $1+z^mf$ has \emph{at most one zero in the open disc}, and that such a
+zero lies in $(1/\theta,1)$. We write $\theta_m=\theta_m(f)$ for its inverse, and $\theta_m=1$ if there is no
+zero, as in \cite[Section~4]{BoydIntervals}. Thus $1\le\theta_m<\theta$, and $\theta_m$ is the only possible root
+of $z^mP+\varepsilon P^*$ outside the closed unit disc. If $\theta_m>1$, then $\theta_m$ is a Salem number, or a
+quadratic unit (and then $\theta_m>2$).
+
+\begin{lemma}\label{lem:othersign}
+Let $f=\varepsilon P/Q\in\cC_0$. Then $f>0$ on $[0,1/\theta)$ and $f(x)\to+\infty$ as $x\to1/\theta$ from the
+left. Consequently, for every $m\ge1$, the polynomial $z^mP-\varepsilon P^*$ has exactly one root outside the
+closed unit disc, and this root is larger than $\theta$.
+\end{lemma}
+\begin{proof}
+Let $\alpha_2,\dots,\alpha_k$ be the other roots of $P$. Then $\theta\prod_{i\ge2}|\alpha_i|=|P(0)|\ge1$, and
+each $|\alpha_i|<1$. If $k\ge3$ and $|\alpha_j|\le1/\theta$ for some $j$, the product of the $|\alpha_i|$, $i\ge
+2$, would be smaller than $1/\theta$. If $k=2$ then $|\alpha_2|=|P(0)|/\theta\ge1/\theta$, with equality only
+for $P=z^2-qz\pm1$; the sign $+$ is excluded and for the sign $-$ the root $\alpha_2=-1/\theta$ is negative. So
+$P$ has no root in $[0,1/\theta]$. As $Q$ has no root in $[0,1/\theta)$ and $f(0)=|P(0)|>0$, $f$ is positive on
+$[0,1/\theta)$, and it tends to $+\infty$ at the simple pole. Hence $1-x^mf(x)$ goes from $1$ to $-\infty$
+on $[0,1/\theta)$ and has a zero there; $1-z^mf$ has at most one zero in the open disc, by the argument given
+above for $1+z^mf$. The zeros of $Q-\varepsilon z^mP$ are the inverses of the roots of $z^mP-\varepsilon P^*$.
+\end{proof}
+
+So the second sign never gives a number below $\theta_0=1.3247\ldots$, and Theorems~\ref{thm:main} and
+\ref{thm:list} are statements about $\theta_m$. When $P=z^2-qz+1$ the polynomials \eqref{eq:construction} are
+$(z^m\pm1)P$, with the root $\theta\ge(3+\sqrt5)/2$.
+
+\begin{lemma}[Boyd {\cite[Lemma~3]{BoydIntervals}}]\label{lem:boyd3}
+Let $f\in\cC_0$, $m\ge1$, and let $D_n$, $E_n$ be the polynomials attached to the first $n$ coefficients of $f$.
+The polynomial $B_n=z^mD_n+E_n$ has at most one root in $|z|>1$; if $\tau_{n,m}>1$ denotes this root, and
+$\tau_{n,m}=1$ if there is none, then $\tau_{n,m}\le\theta_m(f)$.
+\end{lemma}
+
+The leading coefficient of $B_n$ is $-1$. So, if $\theta_m(f)\le\beta$, then
+\begin{equation}\label{eq:test}
+B_n(\beta)\le0\qquad\text{for all } n\ge0 .
+\end{equation}
+By (F3) the $B_n$ satisfy $B_{n+1}=(1+z)B_n-c_nzB_{n-1}$. Hence, when $B_{n-1}(\beta)\le0$, the number
+$B_{n+1}(\beta)$ is a non-decreasing function of $u_n$.
+
+\section{The tree with the upper test only}\label{sec:tree}
+
+Fix $m\ge2$ and a rational $\beta>1$. We define a tree $\cT_m(\beta)$ whose vertices are finite sequences of
+integers; a vertex is either a \emph{node}, which has successors, or a \emph{terminal}. The nodes of length $1$
+are the $(u_0)$ with $u_0\ge1$ and $B_1(\beta)\le0$, that is, $u_0\le(\beta^{m+1}-1)/(\beta^m-\beta)$. Let
+$(u_0,\dots,u_{n-1})$ be a node, $n\ge1$. Its successors are found by letting $u_n$ run through the integers
+from $\lceil w_n\rceil$ upwards (from $1$ if $n=1$ and $u_0=1$), in increasing order, with the following rules.
+\begin{enumerate}
+\item If $n\ge 2$, $w_n^*<\infty$ and $u_n>w_n^*$: stop.
+\item Otherwise, if $u_n=w_n$: $(u_0,\dots,u_n)$ is a terminal, with the polynomial $D_n$.
+\item Otherwise, if $B_{n+1}(\beta)>0$, where $B_{n+1}$ belongs to $(u_0,\dots,u_n)$: stop; neither this $u_n$
+nor any larger one gives a successor.
+\item Otherwise, if $n\ge2$, $w_n^*<\infty$ and $u_n=w_n^*$: $(u_0,\dots,u_n)$ is a terminal, with the
+polynomial $D_n^*$.
+\item Otherwise $(u_0,\dots,u_n)$ is a node.
+\end{enumerate}
+Each node has finitely many successors: when no finite $w_n^*$ is available ($n=1$, or $n=2$ and $u_0=1$),
+rule (3) applies for large $u_n$, because $B_0(\beta)=1-\beta^m$ and $B_1(\beta)$ are negative. No lower bound
+for $\theta_m$ is used.
+
+\begin{proposition}\label{prop:path}
+Let $f\in\cC_0$ with $\theta_m(f)\le\beta$, and let $n$ be the index of (F2). Then $(u_0,\dots,u_{j})$ is a
+node of $\cT_m(\beta)$ for every $j<n$, and $(u_0,\dots,u_n)$ is a terminal whose polynomial is $-P$ or $P$.
+\end{proposition}
+\begin{proof}
+By (F1) and (F2) the coefficients satisfy $w_j<u_j<w_j^*$ for $j<n$ and one equality at $j=n$; by
+\eqref{eq:test} rule (3) never applies to a prefix of $f$, nor to a smaller value of $u_j$, by monotonicity.
+The polynomial of the terminal is $D_n$ or $D_n^*$ with $f=D_n/E_n$ or $f=D_n^*/E_n^*$, and it has integer
+coefficients by (F2). Here $n\ge k$ because $f=\varepsilon P/Q$ is in lowest terms; and $-P$ satisfies
+\eqref{eq:Dn}, resp.\ $P$ satisfies \eqref{eq:Dnstar}, with $n=k$, so that the equality of (F2) already holds at
+the index $k$. Hence $n=k$ and the polynomial is $-P$, resp.\ $P$.
+\end{proof}
+
+So every Pisot polynomial $P$ for which $z^mP+\varepsilon_PP^*$ has no root in $(\beta,\infty)$ appears at a
+terminal of $\cT_m(\beta)$, also when it has no root outside the unit circle at all. For a terminal with an
+integer polynomial one decides exactly whether its non-cyclotomic part $P$ is a Pisot polynomial, forms
+$S=z^mP+\varepsilon_PP^*$, and factors it: $\theta_m=1$ if and only if $S$ is a product of cyclotomic
+polynomials; otherwise $S$ has one non-cyclotomic irreducible factor $T$, and $\theta_m\le\beta$ if and only if
+$T(1)<0\le T(\beta)$.
+
+\section{The path of $1/(1-z-z^2)$}\label{sec:fib}
+
+Let $F_0=F_1=1$, $F_{n+1}=F_n+F_{n-1}$, so that $f_0(z)=1/(1-z-z^2)=\sum F_nz^n$. For $n\ge2$ and
+$\eta\in\{1,-1\}$ put
+\[
+A_{n,\eta}(z)=z^n(z^2-z-1)+\eta,\qquad g_{n,\eta}=\eta\,A_{n,\eta}/A_{n,\eta}^*
+=\frac{1+\eta z^n(z^2-z-1)}{1-z-z^2+\eta z^{n+2}} .
+\]
+
+\begin{lemma}\label{lem:family}
+For $n\ge2$, $A_{n,\eta}=(z-1)^a(z+1)^bP_{n,\eta}$ with $a,b\in\{0,1\}$ and $P_{n,\eta}$ the minimal polynomial
+of a Pisot number; $g_{n,\eta}=\operatorname{sgn}(P_{n,\eta}(0))P_{n,\eta}/P_{n,\eta}^*$ belongs to $\cC_0$,
+and
+\[
+g_{n,\eta}(z)=F_0+F_1z+\dots+F_{n-1}z^{n-1}+(F_n-\eta)z^n+\cdots .
+\]
+\end{lemma}
+\begin{proof}
+A direct computation gives $g_{n,\eta}-f_0=-\eta z^n(1-z^2)^2/\bigl((1-z-z^2+\eta z^{n+2})(1-z-z^2)\bigr)$,
+which is $-\eta z^n+O(z^{n+1})$. On the unit circle $|z^2-z-1|^2=1+4\sin^2t$ for
+$z=e^{it}$, so $|z^2-z-1|\ge1$ with equality only at $z=\pm1$. For $0\le s<1$ the polynomial $z^n(z^2-z-1)+s\eta$
+has, by Rouch\'e's theorem, one root outside the closed disc and $n+1$ inside. Letting $s\to1$: $A_{n,\eta}$ has
+at most one root outside the closed disc, and its roots on the circle are among $\pm1$. They are simple, since
+$A_{n,\eta}'(1)=1-n\ne0$ and $A_{n,\eta}'(-1)=(-1)^{n-1}(n+3)\ne0$. There is a root larger than $1$: for
+$\eta=-1$ because $A(1)=-2$, and for $\eta=1$ because $A(1)=0$ and $A'(1)<0$. So $A_{n,\eta}=(z-1)^a(z+1)^b
+P_{n,\eta}$, where $P_{n,\eta}$ is monic with integer coefficients, $P_{n,\eta}(0)=\pm1$, one root outside the
+closed disc and the others inside. Such a polynomial is irreducible: a factor without the large root would have
+a non-zero integer constant term of modulus less than $1$. For $n=2$ one finds $z^3-z-1$ and $z^3-2z^2+z-1$,
+and for $n\ge3$ the degree is at least $3$; so $P_{n,\eta}$ is not a reciprocal quadratic. Finally
+$((z-1)^a(z+1)^b)^*=(-1)^a(z-1)^a(z+1)^b$, so $g_{n,\eta}=\pm P_{n,\eta}/P_{n,\eta}^*$, and the sign is that of
+$P_{n,\eta}(0)$ because $g_{n,\eta}(0)=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:identity}
+For $n\ge1$ and $\eta=\pm1$,
+\[
+A_{n,\eta}^*(z)+\eta z^3A_{n,\eta}(z)=(1+\eta z^{n+2})\,(z-1)^2(z+1).
+\]
+Consequently $\theta_3(g_{n,\eta})=1$ for all $n\ge2$.
+\end{lemma}
+\begin{proof}
+$A_{n,\eta}^*=1-z-z^2+\eta z^{n+2}$, so the left side is $1-z-z^2+z^3+\eta z^{n+2}(1-z-z^2+z^3)$, and
+$1-z-z^2+z^3=(z-1)^2(z+1)$. Since $1+z^3g_{n,\eta}=(A_{n,\eta}^*+\eta z^3A_{n,\eta})/A_{n,\eta}^*$, the function
+$1+z^3g_{n,\eta}$ has no zero in the open disc.
+\end{proof}
+
+The next lemma is Lemma~2 of \cite{BoydIntervals} for the function $f_0$; we repeat the short proof because we
+need the explicit range of $n$.
+
+\begin{lemma}\label{lem:thread}
+Let $N\ge18$. Every $g\in\cC_0$ whose expansion begins with $F_0,F_1,\dots,F_N$ is one of the functions
+$g_{n,\eta}$ with $n>N$.
+\end{lemma}
+\begin{proof}
+For $n\ge3$ let $a_n=F_n-w_n$ and $b_n=w_n^*-F_n$, where $w_n,w_n^*$ belong to $(F_0,\dots,F_{n-1})$. By
+Lemma~\ref{lem:family} and (F1), applied to $g_{n,1}$ and $g_{n,-1}$, we have $a_n\ge1$ and $b_n\ge1$. By (F4),
+$a_{n+1}+b_{n+1}=4a_nb_n/(a_n+b_n)\le a_n+b_n$. An exact computation gives $a_{18}=11/10$ and $b_{18}=9/8$, so
+that $a_n+b_n\le 89/40<9/4$ for $n\ge18$, and therefore $1\le a_n<5/4$ and $1\le b_n<5/4$ for $n\ge18$.
+
+Let $g=\sum v_jz^j$ be as in the statement. It is not $f_0$, which is not of modulus $1$ on the circle. Let
+$n>N$ be the first index with $v_n\ne F_n$. By (F1), $F_n-a_n\le v_n\le F_n+b_n$, hence $v_n=F_n-\eta$ with
+$\eta=\pm1$. If $v_n$ is equal to $w_n$ or $w_n^*$, then $g$ is determined by (F2). Otherwise let $w',w^{*\prime}$
+be the bounds for the next coefficient of $g$. By (F4),
+\[
+w^{*\prime}-w'=\frac{4(a_n-\eta)(b_n+\eta)}{a_n+b_n}<1 ,
+\]
+because, for $\eta=1$, the inequality $4(a-1)(b+1)<a+b$ is $b(4a-5)+(3a-4)<0$, which holds for $a<5/4$ and
+$b>0$; the case $\eta=-1$ is symmetric. By (F4) again the lengths of the later intervals do not increase. So each
+of them contains at most one integer, and $g$ is determined by $v_0,\dots,v_n$. Since $g_{n,\eta}$ has the same
+first $n+1$ coefficients, $g=g_{n,\eta}$.
+\end{proof}
+
+\begin{remark}
+The exponent $3$ is critical for $f_0$: $1+z^3f_0=(1-z)^2(1+z)/(1-z-z^2)$ has a double zero at $z=1$.
+Lemma~\ref{lem:identity} is an instance of a general fact. If $R$ is a real polynomial without zeros in the open
+unit disc and $R^*$ is its reciprocal polynomial, then $|R^*|\le|R|$ in the disc, and $R\pm z^jR^*$ has all its
+zeros on the unit circle for every $j\ge1$. Let $f=A/Q$ be the function of an infinite path of the tree (a limit
+function, \cite{DP55,BoydIntervals}) and suppose that $R=Q+z^mA$ has no zero in the open disc. For the functions
+$g=(A\pm z^nP)/(Q\pm z^{n'}A^*)$, $n'=n+\deg P-\deg A$, which approach $f$ as $n\to\infty$, the numerator of
+$1+z^mg$ is $R\pm z^jR^*$ with $j\ge1$. So these neighbours of $f$ produce no Salem number with the exponent
+$m$; here $A=1$, $Q=1-z-z^2$, $m=3$ and $R=(1-z)^2(1+z)$.
+\end{remark}
+
+\section{Proof of Theorems \ref{thm:main} and \ref{thm:list}}\label{sec:proof}
+
+Take $\beta=13/10$. All computations are in exact rational arithmetic.
+
+\subsection*{$m\ge13$} Here $(\beta^{m+1}-1)/(\beta^m-\beta)<2$, so $u_0=1$. For the node $(1)$: $D_1=1-z$,
+$w_1=0$, and $D_2=1+\tfrac{u_1}{2}z-z^2$. For $u_1=2$, $B_2(\beta)=0.61\,\beta^m-1.99>0$ as soon as $m\ge5$, so
+$u_1=1$. For the node $(1,1)$: $w_2=1/2$, and for $u_2=1$ one finds $D_3=1+z-z^3$, $E_3=1-z^2-z^3$ and
+$B_3(\beta)=0.103\,\beta^m-2.887$, which is positive as soon as $\beta^m>28.03$, that is $m\ge13$. So
+$\cT_m(\beta)$ consists of the two nodes $(1)$ and $(1,1)$ and has no terminal: by
+Proposition~\ref{prop:path} there is no $f\in\cC_0$ with $\theta_m(f)\le13/10$. (This is the statement that
+$z^m(z^3-z-1)-(1-z^2-z^3)$ has a root larger than $1.3$ for $m\ge13$, read on the tree.)
+
+\subsection*{$4\le m\le12$} The tree $\cT_m(\beta)$ is finite. For $m=4,\dots,12$ it has
+$21,9,6,4,4,3,3,3,3$ nodes and $15,6,4,2,2,1,1,1,1$ terminals. All terminal polynomials are Pisot polynomials.
+The exact classification of Section~\ref{sec:tree} gives $6,2,2,1,2,1,1,1,1$ of them with
+$1<\theta_m\le13/10$; the others have $\theta_m=1$. By Proposition~\ref{prop:path} the list is complete.
+
+\subsection*{$m=3$} We expand every node of $\cT_3(\beta)$ except the node $\Phi=(F_0,F_1,\dots,F_{23})$. The
+procedure stops: apart from $\Phi$ and what lies below it, the tree has $145$ nodes, of lengths at most $25$,
+and $89$ terminals. Five terminal polynomials are not integral; the other $84$ are distinct Pisot polynomials;
+$62$ of them have $\theta_3=1$, $22$ have $1<\theta_3\le13/10$, and none has $\theta_3>13/10$. Now let
+$f\in\cC_0$ with $\theta_3(f)\le13/10$. By Proposition~\ref{prop:path} its expansion follows a path of
+$\cT_3(\beta)$ to a terminal. Either this terminal is one of the $89$, or the path goes through $\Phi$. In the
+second case $f=g_{n,\eta}$ for some $n>23$ by Lemma~\ref{lem:thread}, and $\theta_3(f)=1$ by
+Lemma~\ref{lem:identity}. So the $22$ polynomials are all.
+
+\subsection*{Conclusion} The $39$ pairs are listed in Table~\ref{tab:list} with the minimal polynomial of
+$\theta_m$; the smallest value is $\lam$, obtained three times. This proves Theorem~\ref{thm:list}, the second
+sign being Lemma~\ref{lem:othersign}. Theorem~\ref{thm:main} follows: for $\delta=\varepsilon_P$ the root is
+$\theta_m$, which is at least $\lam$ if it is at most $13/10$; for $\delta=-\varepsilon_P$ the root exceeds
+$\theta\ge\theta_0>13/10$; and for $P=z^2-qz+1$ the root is $\theta>2$. \qed
+
+\section{The exponent $2$}\label{sec:two}
+
+For $m=2$ we use Boyd's algorithm as it is, with both tests: for an interval $[\alpha,\beta]$, rule (5) of
+Section~\ref{sec:tree} is completed by the requirement $B^*_{n+1}(\alpha)\le0$, where $B_n^*=z^mD_n^*+E_n^*$
+\cite[Lemma~3 and (34)]{BoydIntervals}, a subtree being discarded when it fails. The trees are finite by
+\cite[Lemma~4]{BoydIntervals}. Table~\ref{tab:two} gives their sizes. On $[6/5,13/10]$ and $[9/8,6/5]$ we find
+$544$ and $32$ polynomials $P$ with $\theta_2$ in the interval, as Boyd did, and $39+2=41$ Salem numbers, his
+total;
+the largest degree of $P$ is $46$, and the Salem numbers $1.280638\ldots$ and $1.293485\ldots$ are obtained
+$67$ and $68$ times, as in \cite[p.~1255--1256]{BoydIntervals}. On each of the intervals below $9/8$ no terminal
+has $\theta_2$ in the interval: all the Pisot polynomials met there have $\theta_2=1$. This proves
+Theorem~\ref{thm:two}.
+
+\begin{table}[h]
+\caption{The trees for $m=2$.}\label{tab:two}
+\begin{tabular}{lrrrr}
+interval & nodes & height & Pisot polynomials met & with $\theta_2$ in the interval\\ \hline
+$[1.2,\,1.3]$ & 41175 & 56 & 890 & 544\\
+$[1.125,\,1.2]$ & 14377 & 37 & 760 & 32\\
+$[1.1,\,1.125]$ & 11462 & 33 & 1056 & 0\\
+$[1.08,\,1.1]$ & 16985 & 39 & 1536 & 0\\
+$[1.06,\,1.08]$ & 33048 & 51 & 2516 & 0\\
+$[1.05,\,1.06]$ & 51279 & 59 & 3443 & 0\\
+$[1.04,\,1.05]$ & 92901 & 73 & 5101 & 0\\
+$[1.03,\,1.04]$ & 205896 & 98 & 8499 & 0\\
+$[1.025,\,1.03]$ & 342997 & 117 & 11798 & 0\\
+$[1.02,\,1.025]$ & 653541 & 146 & 17700 & 0\\
+$[1.0175,\,1.02]$ & 964222 & 167 & 22622 & 0\\
+\end{tabular}
+\end{table}
+
+The tree with the upper test only is of another nature for $m=2$. For every $r\ge2$ the limit function
+$f_r=(1-z^{r-1})/(1-2z+z^{r+1})$, attached to the Pisot number with minimal polynomial $z^r-z^{r-1}-\dots-1$,
+satisfies $1+z^2f_r=(1-z)^2/(1-2z+z^{r+1})$, so that its expansion is an infinite path; these paths converge to
+that of $1/(1-2z)$, a function of the second derived set whose role Boyd pointed out
+\cite[p.~1255]{BoydIntervals}. Cut at length $26$ the tree has $48262$ nodes and $3792$ unexpanded ones. Whether the polynomials $z^2P\pm P^*$ obey Theorem~\ref{thm:main} is
+open.
+
+\section{Verification}\label{sec:verif}
+
+The statements above rest on \cite{DP55} and \cite{BoydIntervals} and on computations. The following checks
+were made; the programs, their logs and a certificate of the run for $m=3$ (one line for each decision of
+Section~\ref{sec:tree}) accompany this paper.
+
+\begin{itemize}
+\item \emph{Two programs.} The first follows the recurrences (F3); it identifies the terminal polynomials by
+factorisation over $\Z$ and certified enclosures of the roots (FLINT \cite{flint}). The second uses no
+recurrence: for every node it solves the linear systems \eqref{eq:Dn} and \eqref{eq:Dnstar} afresh by
+fraction-free elimination, tests $B_{n+1}(\beta)$ on a freshly solved $D_{n+1}$, and classifies the terminals by
+signs only. For $m=3$ and for $4\le m\le14$ the two programs give the same number of nodes at each length, the
+same terminals and the same classification.
+\item \emph{The identity} (F4) was asserted at every node where it applies ($137$ nodes for $m=3$).
+\item \emph{The families.} For $2\le n\le300$ and both signs: the expansion of $g_{n,\eta}$, the factorisation
+of $A_{n,\eta}$, the identity of Lemma~\ref{lem:identity} and $\theta_3=1$ were checked by machine.
+\item \emph{Below $\Phi$.} Lemma~\ref{lem:thread} was confirmed directly on a stretch of the path: the part of
+$\cT_3(13/10)$ from $\Phi$ downwards, expanded except for the node $(F_0,\dots,F_{69})$, has $138$ nodes and
+$92$ terminals, which are exactly the polynomials $P_{n,\eta}$ with $24\le n\le69$ and $\eta=\pm1$.
+\item \emph{Brute force, without the theory.} All monic integer polynomials of degree at most $8$ with
+coefficients in $[-3,3]$, and of degree $9$ with coefficients in $[-2,2]$, were enumerated ($8\,678\,725$
+polynomials). The Pisot polynomials among them were found numerically and certified ($18\,948$), and
+$\theta_m$ was computed for each of them and $3\le m\le12$. The pairs $(P,m)$ with $1<\theta_m\le13/10$ obtained
+in this way are exactly the $24$ pairs of Table~\ref{tab:list} whose polynomial lies in these ranges. This
+check uses neither the inequalities of Dufresnoy and Pisot nor Lemma~\ref{lem:boyd3}.
+\item \emph{Independent lists of Pisot numbers.} For each polynomial of two lists compiled earlier by other
+means ($6182$ Pisot polynomials with $\theta<1.999$ from a Dufresnoy--Pisot tree of height $60$, and $709$ with
+$2\le\theta\le3.2$ from a direct search), $\theta_m$ was computed for $3\le m\le12$. The polynomials with
+$1<\theta_m\le13/10$ found in this way are exactly those of Table~\ref{tab:list}.
+\item \emph{Boyd's published numbers} are reproduced: $22$ polynomials of degree at most $16$ for $m=3$ on
+$[1.1,1.3]$; for $m=2$ the counts $544$ and $32$, the $41$ Salem numbers, the degree $46$ and the
+multiplicities $67$ and $68$ quoted in Section~\ref{sec:two}. The numbers of nodes differ ($146$ against his
+$317$ for $m=3$; $41175$ and $14377$ against $42499$ and $14603$ for $m=2$), as they must: he used rounded
+bounds with a fixed denominator, we use the exact ones.
+\item For $13\le m\le60$ the program finds the two-node tree of Section~\ref{sec:proof}.
+\end{itemize}
+
+No terminal polynomial had a cyclotomic factor. The whole computation for $m\ge3$ takes a few seconds.
+
+\subsection*{Acknowledgements} The computations and the writing were carried out with the assistance of an AI
+system (Claude, Anthropic), under my direction; I take responsibility for the content. The work has not been
+refereed.
+
+\begin{thebibliography}{99}
+\bibitem{AmaraPreprint} M. Amara, \emph{Nombres de Pisot, nombres de Salem et la conjecture de Lehmer},
+preprint, arXiv:2509.21402 (2025; version 2, 2026).
+\bibitem{BoydDuke} D. W. Boyd, \emph{Small Salem numbers}, Duke Math. J. \textbf{44} (1977), 315--328.
+\bibitem{BoydIntervals} D. W. Boyd, \emph{Pisot and Salem numbers in intervals of the real line}, Math. Comp.
+\textbf{32} (1978), 1244--1260.
+\bibitem{DP55} J. Dufresnoy and C. Pisot, \emph{\'Etude de certaines fonctions m\'eromorphes born\'ees sur le
+cercle unit\'e. Application \`a un ensemble ferm\'e d'entiers alg\'ebriques}, Ann. Sci. \'Ecole Norm. Sup. (3)
+\textbf{72} (1955), 69--92.
+\bibitem{FGR} V. Flammang, M. Grandcolas and G. Rhin, \emph{Small Salem numbers}, in: Number Theory in Progress,
+Vol.~1, de Gruyter, 1999, 165--168.
+\bibitem{flint} The FLINT team, \emph{FLINT: Fast Library for Number Theory}, \url{https://flintlib.org}; used
+through python-flint 0.9.0.
+\bibitem{Lehmer} D. H. Lehmer, \emph{Factorization of certain cyclotomic functions}, Ann. of Math. (2)
+\textbf{34} (1933), 461--479.
+\bibitem{MRW} M. J. Mossinghoff, G. Rhin and Q. Wu, \emph{Minimal Mahler measures}, Experiment. Math.
+\textbf{17} (2008), 451--458.
+\bibitem{SalemPower} R. Salem, \emph{Power series with integral coefficients}, Duke Math. J. \textbf{12} (1945),
+153--172.
+\bibitem{SalemBook} R. Salem, \emph{Algebraic numbers and Fourier analysis}, D. C. Heath, Boston, 1963.
+\bibitem{SalemLevel} T. A. Salem, \emph{Salem's construction at a bounded level: limit points and the gap at
+$1$}, preprint, Zenodo (2026), doi:10.5281/zenodo.24662700.
+\bibitem{Siegel} C. L. Siegel, \emph{Algebraic integers whose conjugates lie in the unit circle}, Duke Math. J.
+\textbf{11} (1944), 597--602.
+\end{thebibliography}
+
+\newpage
+\input{exp3_table.tex}
+
+\end{document}
