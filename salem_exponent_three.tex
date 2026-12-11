@@ -17,14 +17,14 @@
 \newcommand{\cC}{\mathcal{C}}
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\lam}{\lambda_L}
-\newcommand{\alphazero}{407/400}
-\newcommand{\alphazerodec}{1.0175}
+\newcommand{\alphazero}{203/200}
+\newcommand{\alphazerodec}{1.015}
 
 \title[Salem's construction with exponent at least three]{Salem's construction with exponent at least three\\
 does not go below Lehmer's number}
 \author{Timothy Alec Salem}
 \address{Independent researcher}
-\date{11 December 2026}
+\date{12 December 2026 (version 2; version 1: 11 December 2026)}
 \subjclass[2020]{11R06, 11C08, 11Y40}
 \keywords{Salem numbers, Pisot numbers, Salem's construction, Lehmer's problem, Mahler measure}
 \dedicatory{To the memory of my great-grandfather Rapha\"el Salem (1898--1963)}
@@ -41,7 +41,9 @@ produce $14$ Salem numbers. For $m=3$ this completes a computation of Boyd (1978
 interval $(1,1.1)$. The proof uses the tree of Dufresnoy, Pisot and Boyd with the upper test only. For $m\ge4$
 this tree is finite. For $m=3$ it has exactly one infinite path, along the expansion of $1/(1-z-z^2)$, and the
 functions which leave this path far out are shown to produce no Salem number. For $m=2$ we extend Boyd's list
-from $[1.125,1.3]$ to $[\alphazerodec,1.3]$: there is nothing new below $1.125$.
+from $[1.125,1.3]$ to $[\alphazerodec,1.3]$: there is nothing new below $1.125$. The fourteen Salem numbers
+obtained for $m\ge3$ are exactly the Salem numbers below $1.3$ which McKee and Smyth found as Mahler measures of
+integer symmetric matrices.
 \end{abstract}
 
 \maketitle
@@ -140,6 +142,15 @@ by degree, not by exponent. The $14$ numbers of Theorem~\ref{thm:list} have degr
 closed, with $\lam$ as its smallest element, which would contain Theorem~\ref{thm:main}; two steps of that text
 are described by its author as obtained ``par un proc\'ed\'e heuristique'', and I have not been able to verify
 the argument. Nothing here depends on it.
+
+McKee and Smyth \cite{MS12} proved that the Mahler measure of an integer symmetric matrix is $1$ or at least
+$\lam$, and determined the integer symmetric matrices of Mahler measure below $1.3$. Their list contains
+fourteen Salem numbers, and these are exactly the fourteen numbers of Theorem~\ref{thm:list}. I do not know a
+proof of this coincidence; it is discussed in Section~\ref{sec:ism}. Theorem~\ref{thm:main} concerns all Pisot
+polynomials and I do not see how to deduce it from \cite{MS12}.
+
+\smallskip\noindent\emph{Version 2.} The comparison with \cite{MS12} and Section~\ref{sec:ism} are new, and the
+bound $1.0175$ of version 1 in Theorem~\ref{thm:two} has become $\alphazerodec$. Nothing else is changed.
 
 \section{The functions of Dufresnoy and Pisot, and Salem's construction}\label{sec:setting}
 
@@ -411,6 +422,7 @@ $[1.03,\,1.04]$ & 205896 & 98 & 8499 & 0\\
 $[1.025,\,1.03]$ & 342997 & 117 & 11798 & 0\\
 $[1.02,\,1.025]$ & 653541 & 146 & 17700 & 0\\
 $[1.0175,\,1.02]$ & 964222 & 167 & 22622 & 0\\
+$[1.015,\,1.0175]$ & 1516553 & 194 & 30010 & 0\\
 \end{tabular}
 \end{table}
 
@@ -420,6 +432,48 @@ satisfies $1+z^2f_r=(1-z)^2/(1-2z+z^{r+1})$, so that its expansion is an infinit
 that of $1/(1-2z)$, a function of the second derived set whose role Boyd pointed out
 \cite[p.~1255]{BoydIntervals}. Cut at length $26$ the tree has $48262$ nodes and $3792$ unexpanded ones. Whether the polynomials $z^2P\pm P^*$ obey Theorem~\ref{thm:main} is
 open.
+
+\section{Integer symmetric matrices}\label{sec:ism}
+
+For an integer symmetric matrix $B$ of size $N$ with characteristic polynomial $\chi_B$, McKee and Smyth call
+Mahler measure of $B$ the Mahler measure of $z^N\chi_B(z+1/z)$. By \cite[Theorem~4 and Table~2]{MS12} the values
+below $1.3$ are sixteen numbers, of which fourteen are Salem numbers:
+\[
+\begin{gathered}
+1.17628,\ 1.18837,\ 1.20003,\ 1.21639,\ 1.21972,\ 1.23039,\ 1.23632,\\
+1.24073,\ 1.25622,\ 1.26123,\ 1.26730,\ 1.28064,\ 1.29349,\ 1.29568 .
+\end{gathered}
+\]
+These are the fourteen Salem numbers of Table~\ref{tab:list}. The following computation relates the two
+settings; it is reported here as an observation on the pairs of this paper, not as a theorem.
+
+Let $m\ge2$, $f=\varepsilon P/P^*$ and $\Phi=(1-z^mf)/(1+z^mf)=\sum_{n\ge0}\varphi_nz^n$, so that $\varphi_0=1$
+and $\varphi_n$ is even for $n\ge1$. Put $\psi_0=2$, $\psi_n=\psi_{-n}=\varphi_n$ for $n\ge1$,
+\[
+\beta_n=-\tfrac14\,(\psi_{n+1}-2\psi_n+\psi_{n-1}),\qquad M_k=\sum_{j=0}^{k}\binom kj\beta_{k-2j}\qquad(\beta_{-n}=\beta_n).
+\]
+Then $\beta_0=1$, the $\beta_n$ are half-integers, and the $M_k$ are integers, $M_0=1$. For each of the $39$ pairs
+of Table~\ref{tab:list} and each of the $576$ pairs of Section~\ref{sec:two}, exact computation shows that the
+$M_k$ are the moments of a probability measure $\nu$ with finitely many atoms, one at $\theta_m+1/\theta_m>2$
+and the others in $[-2,2)$; the atoms are numbers $x+1/x$ with $x$ a root of $z^mP+\varepsilon P^*$. The Hankel
+matrix $(M_{i+j})$ is then the Gram matrix of an integral lattice on which multiplication by the variable is
+self-adjoint. When this lattice has an orthonormal basis one obtains an integer symmetric matrix with Mahler
+measure $\theta_m$.
+
+Let $h$ be the determinant of this Gram matrix. Among the $39$ pairs of Table~\ref{tab:list}, $h=1$ for $32$
+pairs and $h\in\{2,3,4\}$ for the other seven; so a pair with $m\ge3$ does not always give an integer symmetric
+matrix. For the pairs $(z^3-z-1,8)$ and $(z^7-z^5-z^4-z^3-z^2-z-1,4)$ the Jacobi matrix of $\nu$ is the
+tridiagonal matrix with off-diagonal entries $1$ and diagonal $(-1,0,0,1,-1)$, resp.\ $(-1,1,0,0,-1)$: a path on
+five vertices with charges, of Mahler measure $\lam$ (compare the graphs $5N$ and $5u$ of \cite{MS12}). For
+$m=2$: every Salem number of Section~\ref{sec:two} which has a pair with $h=1$ and at most eight atoms is one of
+the fourteen numbers above, in agreement with \cite{MS12}, since a unimodular lattice of rank at most $8$ with a
+vector of norm $1$ has an orthonormal basis; seventeen of the other Salem numbers of Section~\ref{sec:two} have
+pairs with $h=1$, always with nine or more atoms, and by \cite{MS12} their lattices cannot have an orthonormal
+basis. (Program \texttt{check\_measures.py} of the accompanying files.)
+
+So integer symmetric matrices correspond to the lattice $\Z^N$, while Salem's construction with $m\ge2$ seems
+to correspond to integral lattices in general. Whether the theorem of McKee and Smyth extends to that setting
+is, as far as I can see, the question behind the case $m=2$.
 
 \section{Verification}\label{sec:verif}
 
@@ -480,6 +534,8 @@ Vol.~1, de Gruyter, 1999, 165--168.
 through python-flint 0.9.0.
 \bibitem{Lehmer} D. H. Lehmer, \emph{Factorization of certain cyclotomic functions}, Ann. of Math. (2)
 \textbf{34} (1933), 461--479.
+\bibitem{MS12} J. McKee and C. Smyth, \emph{Integer symmetric matrices of small spectral radius and small Mahler
+measure}, Int. Math. Res. Not. IMRN \textbf{2012}, no.~1, 102--136; arXiv:0907.0371.
 \bibitem{MRW} M. J. Mossinghoff, G. Rhin and Q. Wu, \emph{Minimal Mahler measures}, Experiment. Math.
 \textbf{17} (2008), 451--458.
 \bibitem{SalemPower} R. Salem, \emph{Power series with integral coefficients}, Duke Math. J. \textbf{12} (1945),
