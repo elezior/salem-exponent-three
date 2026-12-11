@@ -71,8 +71,11 @@ def check_pair(P, m):
     assert len(a2) == N and a2[-1] == 0, 'no termination'
     assert all(x > 0 for x in a2[:-1]) and all(x > 0 for x in norms)
     # all the NN moments computed (not only the 2N used by the algorithm) are those of the N-atom measure:
-    # M_k = (A^k)_(00) for the matrix A of the three-term recurrence.  Both sides are linear recurrence
-    # sequences of orders <= deg + m and N, and NN > 2 (deg + m), so equality for k < NN is equality for all k.
+    # M_k = (A^k)_(00) for the matrix A of the three-term recurrence.  Because Phi(1/z) = -Phi(z), the series
+    # sum M_k y^(-k-1) is a rational function of y with a denominator of degree v <= (deg + m + 1)/2; the
+    # moments of the N-atom measure obey a recurrence of order N.  So equality for k < v + N is equality for
+    # all k, and NN = 2 (deg + m) + 8 > v + N.
+    assert N <= (deg + m + 1) // 2, 'more atoms than the degree of the denominator allows'
     v = [Fraction(0)] * N
     v[0] = Fraction(1)
     for k in range(NN):

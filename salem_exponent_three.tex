@@ -144,10 +144,11 @@ are described by its author as obtained ``par un proc\'ed\'e heuristique'', and 
 the argument. Nothing here depends on it.
 
 McKee and Smyth \cite{MS12} proved that the Mahler measure of an integer symmetric matrix is $1$ or at least
-$\lam$, and determined the integer symmetric matrices of Mahler measure below $1.3$. Their list contains
-fourteen Salem numbers, and these are exactly the fourteen numbers of Theorem~\ref{thm:list}. I do not know a
-proof of this coincidence; it is discussed in Section~\ref{sec:ism}. Theorem~\ref{thm:main} concerns all Pisot
-polynomials and I do not see how to deduce it from \cite{MS12}.
+$\lam$, and determined, up to equivalence, the indecomposable integer symmetric matrices of Mahler measure below
+$1.3$. Sixteen values larger than $1$ occur; fourteen of them are Salem numbers, and these are exactly the
+fourteen numbers of Theorem~\ref{thm:list}. I do not know a proof of this coincidence; it is discussed in
+Section~\ref{sec:ism}. Theorem~\ref{thm:main} concerns all Pisot polynomials and I do not see how to deduce it
+from \cite{MS12}.
 
 \smallskip\noindent\emph{Version 2.} The comparison with \cite{MS12} and Section~\ref{sec:ism} are new, and the
 bound $1.0175$ of version 1 in Theorem~\ref{thm:two} has become $\alphazerodec$. Nothing else is changed.
@@ -437,7 +438,7 @@ open.
 
 For an integer symmetric matrix $B$ of size $N$ with characteristic polynomial $\chi_B$, McKee and Smyth call
 Mahler measure of $B$ the Mahler measure of $z^N\chi_B(z+1/z)$. By \cite[Theorem~4 and Table~2]{MS12} the values
-below $1.3$ are sixteen numbers, of which fourteen are Salem numbers:
+taken in the interval $(1,1.3)$ are sixteen numbers, of which fourteen are Salem numbers:
 \[
 \begin{gathered}
 1.17628,\ 1.18837,\ 1.20003,\ 1.21639,\ 1.21972,\ 1.23039,\ 1.23632,\\
@@ -452,28 +453,36 @@ and $\varphi_n$ is even for $n\ge1$. Put $\psi_0=2$, $\psi_n=\psi_{-n}=\varphi_n
 \[
 \beta_n=-\tfrac14\,(\psi_{n+1}-2\psi_n+\psi_{n-1}),\qquad M_k=\sum_{j=0}^{k}\binom kj\beta_{k-2j}\qquad(\beta_{-n}=\beta_n).
 \]
-Then $\beta_0=1$, the $\beta_n$ are half-integers, and the $M_k$ are integers, $M_0=1$. For each of the $39$ pairs
+Then $\beta_0=1$ (because $\varphi_1=0$), the $\beta_n$ are half-integers, and the $M_k$ are integers (the terms
+$j$ and $k-j$ are equal), $M_0=1$. Since $\Phi(1/z)=-\Phi(z)$, the series $\sum_{k\ge0}M_ky^{-k-1}$ is a rational
+function of $y$ whose denominator has degree at most $(\deg P+m+1)/2$, so that finitely many of the $M_k$
+determine all of them.
+
+For each of the $39$ pairs
 of Table~\ref{tab:list} and each of the $576$ pairs of Section~\ref{sec:two}, exact computation shows that the
 $M_k$ are the moments of a probability measure $\nu$ with finitely many atoms, one at $\theta_m+1/\theta_m>2$
-and the others in $[-2,2)$; the atoms are numbers $x+1/x$ with $x$ a root of $z^mP+\varepsilon P^*$. The Hankel
-matrix $(M_{i+j})$ is then the Gram matrix of an integral lattice on which multiplication by the variable is
-self-adjoint. When this lattice has an orthonormal basis one obtains an integer symmetric matrix with Mahler
-measure $\theta_m$.
+and the others in $[-2,2)$; the atoms are numbers $x+1/x$ with $x$ a root of $z^mP+\varepsilon P^*$. If $N$ is the
+number of atoms, the Hankel matrix $(M_{i+j})_{0\le i,j<N}$ is then the Gram matrix of an integral lattice, with
+basis $1,y,\dots,y^{N-1}$, on which multiplication by $y$ is self-adjoint; the vector $1$ has norm $1$. When this
+lattice has an orthonormal basis one obtains an integer symmetric matrix with Mahler measure $\theta_m$.
 
 Let $h$ be the determinant of this Gram matrix. Among the $39$ pairs of Table~\ref{tab:list}, $h=1$ for $32$
-pairs and $h\in\{2,3,4\}$ for the other seven; so a pair with $m\ge3$ does not always give an integer symmetric
-matrix. For the pairs $(z^3-z-1,8)$ and $(z^7-z^5-z^4-z^3-z^2-z-1,4)$ the Jacobi matrix of $\nu$ is the
+pairs and $h\in\{2,3,4\}$ for the other seven, whose lattices therefore have no orthonormal basis. For the pairs
+$(z^3-z-1,8)$ and $(z^7-z^5-z^4-z^3-z^2-z-1,4)$ the Jacobi matrix of $\nu$ is the
 tridiagonal matrix with off-diagonal entries $1$ and diagonal $(-1,0,0,1,-1)$, resp.\ $(-1,1,0,0,-1)$: a path on
-five vertices with charges, of Mahler measure $\lam$ (compare the graphs $5N$ and $5u$ of \cite{MS12}). For
+five vertices with charges, of Mahler measure $\lam$. Up to the sign of the matrix, a change of sign of two basis
+vectors and the numbering, it is the second of the two matrices of Mahler measure $\lam$ displayed in the
+introduction of \cite{MS12}. For
 $m=2$: every Salem number of Section~\ref{sec:two} which has a pair with $h=1$ and at most eight atoms is one of
 the fourteen numbers above, in agreement with \cite{MS12}, since a unimodular lattice of rank at most $8$ with a
 vector of norm $1$ has an orthonormal basis; seventeen of the other Salem numbers of Section~\ref{sec:two} have
 pairs with $h=1$, always with nine or more atoms, and by \cite{MS12} their lattices cannot have an orthonormal
 basis. (Program \texttt{check\_measures.py} of the accompanying files.)
 
-So integer symmetric matrices correspond to the lattice $\Z^N$, while Salem's construction with $m\ge2$ seems
-to correspond to integral lattices in general. Whether the theorem of McKee and Smyth extends to that setting
-is, as far as I can see, the question behind the case $m=2$.
+So integer symmetric matrices correspond to the lattices $\Z^N$, while Salem's construction with $m\ge2$ leads
+to other integral lattices as well, each with a self-adjoint endomorphism and a cyclic vector of norm $1$.
+Whether the theorem of McKee and Smyth extends to such lattices is, as far as I can see, the question behind
+the case $m=2$.
 
 \section{Verification}\label{sec:verif}
 
