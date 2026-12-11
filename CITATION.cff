@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "Salem's construction with exponent at least three does not go below Lehmer's number: paper, programs and logs"
+type: software
+authors:
+  - family-names: Salem
+    given-names: Timothy Alec
+doi: 10.5281/zenodo.25092717
+url: "https://doi.org/10.5281/zenodo.25092717"
+repository-code: "https://github.com/elezior/salem-exponent-three"
+license: Apache-2.0
+version: "2"
+date-released: 2026-12-12
+keywords:
+  - Salem numbers
+  - Pisot numbers
+  - Salem's construction
+  - Lehmer's problem
+  - Mahler measure
+preferred-citation:
+  type: generic
+  authors:
+    - family-names: Salem
+      given-names: Timothy Alec
+  title: "Salem's construction with exponent at least three does not go below Lehmer's number"
+  year: 2026
+  month: 12
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25092717
+  url: "https://doi.org/10.5281/zenodo.25092717"
+  notes: "Preprint"

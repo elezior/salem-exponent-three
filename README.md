@@ -1,6 +1,8 @@
 # Salem's construction with exponent at least three does not go below Lehmer's number
 
-Timothy Alec Salem. Version 2, 12 December 2026 (version 1: 11 December 2026). Preprint, not refereed. Prepared
+**Author: Timothy Alec Salem.**
+
+Version 2, 12 December 2026 (version 1: 11 December 2026). Preprint, not refereed. Prepared
 with the assistance of an AI system (Claude, Anthropic), as stated in the acknowledgement of the paper.
 
 Paper: [`salem_exponent_three.pdf`](salem_exponent_three.pdf) (11 pages).
@@ -89,7 +91,8 @@ Version 2 (12 December 2026): comparison with McKee and Smyth (abstract, introdu
 
 ## Licence
 
-Code: Apache License 2.0 (`LICENSE`). Paper, tables and logs: Creative Commons Attribution 4.0 International.
+Copyright 2026 Timothy Alec Salem. Code: Apache License 2.0 (`LICENSE`). Paper, tables and logs: Creative Commons
+Attribution 4.0 International. Citation data: `CITATION.cff` (the "Cite this repository" button on GitHub).
 
 ## Related
 
